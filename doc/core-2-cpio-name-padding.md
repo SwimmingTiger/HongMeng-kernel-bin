@@ -168,3 +168,5 @@ CPIO 解析器的硬性要求，而是 Core-2 这一层的打包布局约定。
 - 本项目的 `boot-img-unpack.sh` 在输出时去掉每个路径组成部分末尾的填充
   下划线，例如输出 `Core-2/kernel.elf`、`Core-2/dtb/burbankoh.dtb` 和
   `Core-2/uapps.cpio`；保留的 CPIO 容器文件内容保持原始字节不变。
+- QEMU 资源重打包按原始 CPIO 布局重建容器，因此会恢复这些名字填充，
+  以保持加载器使用的 8 字节对齐布局。
