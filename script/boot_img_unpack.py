@@ -8,7 +8,7 @@ The resulting layout is::
     hardware.dtb
     Core-2.cpio       -> Core-2/
     rootfs.cpio       -> rootfs/
-    Core-2/uapps.cpio_______ -> Core-2/uapps/
+    Core-2/uapps.cpio -> Core-2/uapps/
     ramdisk.cpio      -> ramdisk/
 
 The output directory is always the caller's current working directory.  The
@@ -250,7 +250,12 @@ def iter_cpio(data: bytes, label: str):
     raise UnpackError(f"{label}: CPIO trailer not found")
 
 
-def split_safe(name: str, label: str) -> list[str]:
+def split_safe(
+    name: str,
+    label: str,
+    *,
+    strip_trailing_underscores: bool = False,
+) -> list[str]:
     path = PurePosixPath(name)
     if path.is_absolute():
         raise UnpackError(f"{label}: absolute CPIO path not allowed: {name!r}")
@@ -258,7 +263,16 @@ def split_safe(name: str, label: str) -> list[str]:
     for part in path.parts:
         if part in ("", "."):
             continue
-        if part == ".." or "/" in part or "\\" in part or "\x00" in part:
+        if strip_trailing_underscores:
+            # Core-2 CPIO pads names with trailing underscores.  Remove that
+            # padding, then validate the resulting component again.
+            part = part.rstrip("_") or part
+        if (
+            part in (".", "..")
+            or "/" in part
+            or "\\" in part
+            or "\x00" in part
+        ):
             raise UnpackError(f"{label}: unsafe CPIO path: {name!r}")
         parts.append(part)
     return parts
@@ -291,7 +305,7 @@ def extract_cpio(
         if raw_name == "TRAILER!!!":
             break
 
-        parts = split_safe(raw_name, label)
+        parts = split_safe(raw_name, label, strip_trailing_underscores=True)
         if not parts:
             continue
 
@@ -505,6 +519,7 @@ def build_parser() -> argparse.ArgumentParser:
             "CPIO containers are retained; top-level xxx.cpio unpacks to xxx/,\n"
             "and nested containers are unpacked inside their parent directory.\n"
             "Nested CPIOs are detected by their 070701/070702 magic, not by name.\n"
+            "Trailing underscores are stripped from extracted member names.\n"
             "The input boot.img and outer gzip/HMBT containers are not retained."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,

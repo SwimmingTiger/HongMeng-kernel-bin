@@ -44,14 +44,14 @@ elfloader.bin             HMBT 末尾的 elfloader，0x35000 字节
 hardware.dtb              boot.img 外层硬件 DTB
 Core-2.cpio               HMBT 中 Core-2 区域的 CPIO 容器
 Core-2/                   Core-2.cpio 的原样展开
-├── dtb______/
-│   ├── burbankoh.dtb__
-│   └── overlay.dtb____
-├── idle.elf_
-├── kernel.elf_______
-├── sysmgr.elf_______
-├── uapps.cpio_______     Core-2 内部嵌套的 CPIO 容器，保留在父目录
-└── uapps/                由 Core-2/uapps.cpio_______ 展开
+├── dtb/
+│   ├── burbankoh.dtb
+│   └── overlay.dtb
+├── idle.elf
+├── kernel.elf
+├── sysmgr.elf
+├── uapps.cpio            Core-2 内部嵌套的 CPIO 容器，保留在父目录
+└── uapps/                由 Core-2/uapps.cpio 展开
 rootfs.cpio               HMBT 中 rootfs 区域的 CPIO 容器
 rootfs/                   rootfs.cpio 的原样展开，符号链接为真实 symlink
 ramdisk.cpio              外层 vendor ramdisk 的 CPIO
@@ -66,11 +66,15 @@ ramdisk/                  ramdisk.cpio 的展开内容
   容器文件本身保留。
 - 待展开的容器使用队列迭代处理，展开层级由归档内容决定。
 - 容器识别只依据文件开头的 CPIO magic，成员按 CPIO 归档自身结构解析。
-- 嵌套容器 `uapps.cpio_______` 展开为 `uapps/`：目录名来自容器文件名，
-  去掉尾随下划线和 `.cpio` 后缀。
-- `Core-2/` 的文件名、尾随下划线、目录层级与 CPIO 条目保持一致。
-- `Core-2/uapps.cpio_______` 保留在 `Core-2/`，其内容展开到
-  `Core-2/uapps/`；顶层只包含顶层容器及其展开目录。
+- CPIO 成员路径的每个组成部分都会去掉结尾的连续 `_`，中间的下划线保留。
+  例如 `kernel.elf_______` 输出为 `kernel.elf`，
+  `dtb______/burbankoh.dtb__` 输出为 `dtb/burbankoh.dtb`，
+  `uapps.cpio_______` 输出为 `uapps.cpio`。
+- 由全下划线组成的组成部分保持原样，避免产生空文件名。
+- 嵌套容器 `uapps.cpio` 展开为 `uapps/`：目录名来自容器文件名，
+  去掉 `.cpio` 后缀。
+- `Core-2/uapps.cpio` 保留在 `Core-2/`，其内容展开到 `Core-2/uapps/`；
+  顶层只包含顶层容器及其展开目录。
 - CPIO 中的符号链接恢复为真实 symlink。
 - 解包在调用者当前目录内的隐藏临时目录中完成，成功后移入输出；
   不使用 `/tmp`。

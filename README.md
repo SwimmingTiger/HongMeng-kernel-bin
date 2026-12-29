@@ -7,7 +7,7 @@
 
 | 工具 | 说明 | 文档 |
 |---|---|---|
-| `boot-img-unpack.sh` | 将 K7 `boot.img` 解包到调用者当前目录，保留 CPIO 中间容器并递归展开 | [doc/boot-img-unpack.md](doc/boot-img-unpack.md) |
+| `boot-img-unpack.sh` | 将 K7 `boot.img` 解包到调用者当前目录，保留 CPIO 中间容器并递归展开；输出时去除成员名末尾的填充下划线 | [doc/boot-img-unpack.md](doc/boot-img-unpack.md) |
 
 ## 目录结构
 
