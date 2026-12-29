@@ -35,6 +35,8 @@ QEMU 运行工作目录；这些目录不提交到版本库。
 - [boot-img-unpack.sh](doc/boot-img-unpack.md)：解包用法、参数、输出布局和规则。
 - [run-qemu.sh](doc/run-qemu.md)：内核选择、QEMU 启动、资源重打包和内核补丁。
 - [build-qemu.sh](doc/build-qemu.md)：QEMU 克隆与构建说明。
+- [Linux 源码树与鸿蒙 Linux shim](doc/linux-source-and-shim.md)：Linux 源码树、
+  LibLinux 和内核侧 Linux ABI shim 的关系与版本边界。
 - [Core-2 CPIO 文件名下划线填充](doc/core-2-cpio-name-padding.md)：Core-2
   文件名下划线的来源分析。
 
