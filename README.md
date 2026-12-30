@@ -59,6 +59,24 @@ ps -Af
 
 两者的具体区别详见 [doc/linux-source-and-shim.md](doc/linux-source-and-shim.md)。
 
+### 安装 Harmonybrew
+
+出现 `#` 命令提示符后执行以下命令即可安装 [Harmonybrew](https://harmonybrew.atomgit.com/)：
+
+```
+zsh -c "$(curl -fsSL https://harmonybrew.atomgit.com/install.sh)"
+
+echo 'eval "$(/storage/Users/currentUser/.harmonybrew/bin/brew shellenv)"' >> ~/.zshrc
+echo 'eval "$(/storage/Users/currentUser/.harmonybrew/bin/brew shellenv)"' >> ~/.mkshrc
+echo 'eval "$(/storage/Users/currentUser/.harmonybrew/bin/brew shellenv)"' >> ~/.bashrc
+
+eval "$(/storage/Users/currentUser/.harmonybrew/bin/brew shellenv)"
+
+brew help
+```
+
+目前不支持 KVM 加速，并且只能开一个 CPU 核心，所以 `brew install` 安装相当慢，请耐心等待。
+
 ### 如何退出仿真器？
 
 连续输入两次 `exit` 并回车即可退出仿真器，第一次会退回 initramfs  MINISHELL，第二次会关机。

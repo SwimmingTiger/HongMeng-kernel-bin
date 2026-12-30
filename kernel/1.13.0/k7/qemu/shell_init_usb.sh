@@ -61,7 +61,7 @@ if [ -b /dev/sda ]; then
 				/mnt/data/log/faultlog/hilog \
 				/mnt/data/service/el0/public/for-all-app/hilog 2>/dev/null
 			if [ ! -S "$H" ]; then
-				$B env -i PATH=$P HOME=/ TERM=linux \
+				$B env -i PATH=$P HOME=/ TMPDIR=/tmp TERM=linux \
 					/sbin/chroot /mnt /system/bin/hilogd >/dev/null 2>&1 &
 				i=0
 				while [ $i -lt 100 ] && [ ! -S "$H" ]; do
@@ -96,12 +96,13 @@ esac
 exec /system/bin/param "$@"
 EOF
 			$B chmod 755 /mnt/dev/x/param
-			$B mkdir -p /mnt/storage/Users/currentUser
+			$B mkdir -p /mnt/storage/Users/currentUser /mnt/data/storage/el2/base/files /mnt/data/storage/el2/base/cache \
+					/mnt/data/storage/el2/base/haps/entry/files /mnt/data/storage/el2/base/haps/entry/cache
 			if [ -n "$TTY" ]; then
-				$B env -i PATH=$P HOME=/storage/Users/currentUser TERM=linux TZ=CST-8 PS1='HARMONY> ' \
+				$B env -i PATH=$P HOME=/storage/Users/currentUser TMPDIR=/tmp TERM=linux TZ=CST-8 PS1='HARMONY> ' \
 					/sbin/chroot /mnt /bin/sh <> "$TTY" > "$TTY" 2>&1
 			else
-				$B env -i PATH=$P HOME=/storage/Users/currentUser TERM=linux TZ=CST-8 PS1='HARMONY> ' \
+				$B env -i PATH=$P HOME=/storage/Users/currentUser TMPDIR=/tmp TERM=linux TZ=CST-8 PS1='HARMONY> ' \
 					/sbin/chroot /mnt /bin/sh
 			fi
 		else
