@@ -90,7 +90,7 @@ if [ -b /dev/sda ]; then
             cat >/mnt/dev/x/param <<'EOF'
 #!/bin/sh
 case "$1:$2" in
-get:const.product.software.version) echo "7.0.0.130(SP9)"; exit 0;;
+get:const.product.software.version) v=$(/bin/grep "^$2=" /system/etc/param/ohos.para|/bin/head -n1); [ -n "$v" ]&&{ printf '%s\n' "${v#*=}"|/bin/sed 's/^OpenHarmony OpenHarmony-/OpenHarmony /'; exit 0; };;
 get:const.*) v=$(/bin/grep -h "^$2=" /system/etc/param/*.para 2>/dev/null|/bin/head -n1); [ -n "$v" ]&&{ printf '%s\n' "${v#*=}"; exit 0; };;
 esac
 exec /system/bin/param "$@"

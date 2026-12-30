@@ -1,5 +1,9 @@
 __pycache__
 *.pyc
-/qemu-src/
-/qemu/
-/qemu-work/
+/qemu-src
+/qemu
+/qemu-work
+/ota-work
+/update_unpackaging_tools
+/img
+*.qcow2

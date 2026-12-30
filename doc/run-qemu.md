@@ -53,6 +53,13 @@ kernel/<version>/<device>/
 | `--usb-disk FILE` | 指定 USB 根磁盘文件 |
 | `--usb-net` | 添加 USB 网卡，需要配合 `--usb-root` |
 
+## 固件根 qcow2
+
+`--usb-root`/`--usb-disk` 可以挂载由 `build-qcow2.sh` 生成的固件根
+qcow2，并 chroot 到固件用户态命令行。该方式目前只提供命令行终端，
+不支持图形界面。生成和带网络的启动示例见
+[build-qcow2.md](build-qcow2.md)。
+
 ## 工作目录
 
 每个内核使用独立的工作目录，默认为：
