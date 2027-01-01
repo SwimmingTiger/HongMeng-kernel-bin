@@ -2,7 +2,7 @@
 
 本项目用于处理 HongMeng 内核相关的二进制映像与容器。
 
-当前提供 K7 `boot.img` (从微信群发现的未加密 HongMeng Kernel 1.13.0 启动映像) 的
+当前提供 K7 `boot.img` (由 coolapk[@zerotwo520](https://www.coolapk.com/u/3334188) / bilibili[@zerotwosure](https://space.bilibili.com/368060278) 发布的未加密 HongMeng Kernel 1.13.0 启动映像) 的
 解包、QEMU 运行、QEMU 构建，以及从鸿蒙全量更新包构建 rootfs.qcow2 的工具。
 
 内核资源放在 `kernel/<version>/<device>/` 下。项目可以包含多个内核，
